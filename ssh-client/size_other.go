@@ -2,7 +2,7 @@
 
 package main
 
-import gotty "github.com/mattn/go-tty"
+import gotty "github.com/mattn/go-tty/v2"
 
 // Keep the existing platform implementation, notably Windows console events.
 func terminalSize(tty *gotty.TTY) (int, int, error) { return tty.Size() }

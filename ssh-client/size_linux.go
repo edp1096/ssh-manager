@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"sync"
 
-	gotty "github.com/mattn/go-tty"
+	gotty "github.com/mattn/go-tty/v2"
 	"golang.org/x/sys/unix"
 )
 

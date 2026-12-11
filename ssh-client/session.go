@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	gotty "github.com/mattn/go-tty"
+	gotty "github.com/mattn/go-tty/v2"
 	"golang.org/x/crypto/ssh"
 )
 

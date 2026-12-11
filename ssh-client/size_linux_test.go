@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	gotty "github.com/mattn/go-tty"
+	gotty "github.com/mattn/go-tty/v2"
 	"golang.org/x/sys/unix"
 )
 
@@ -51,7 +51,7 @@ func TestResizeDoesNotQueryOrConsumeTerminalInput(t *testing.T) {
 	reads := make(chan readResult, 1)
 	go func() {
 		for i := 0; i < 30; i++ {
-			r, err := tty.ReadRune()
+			r, _, err := tty.ReadRune()
 			reads <- readResult{r, err}
 			if err != nil {
 				return

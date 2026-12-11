@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"io"
 
-	gotty "github.com/mattn/go-tty"
+	gotty "github.com/mattn/go-tty/v2"
 	"golang.org/x/crypto/ssh"
 )
 
 // func clearBuffer(tty *gotty.TTY) {
 // 	// Clear tty buffer
 // 	for {
-// 		_, _ = tty.ReadRune()
+// 		_, _, _ = tty.ReadRune()
 // 		if !tty.Buffered() {
 // 			break
 // 		}
@@ -33,7 +33,7 @@ func setEventControl(pw io.Writer, tty *gotty.TTY, onEnd func()) {
 		defer onEnd()
 		var b []byte
 		for {
-			r, err := tty.ReadRune()
+			r, _, err := tty.ReadRune()
 			if err != nil {
 				fmt.Println("tty.ReadRune:", err)
 				return
