@@ -36,6 +36,8 @@ jobs:
             if [[ "$os" == windows ]]; then
               suffix+=".exe"
               manager_flags+=" -H=windowsgui"
+              go run github.com/akavel/rsrc@v0.10.2 -arch "$arch" \
+                -ico web/icon/favicon.ico -o "rsrc_windows_${arch}.syso"
             fi
             CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -mod=readonly -trimpath \
               -ldflags '-w -s' -o "bin/ssh-client$suffix" ./ssh-client

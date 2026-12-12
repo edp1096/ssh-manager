@@ -10,4 +10,4 @@ require (
 
 require github.com/mattn/go-isatty v0.0.24 // indirect
 
-replace github.com/mattn/go-tty/v2 => github.com/edp1096/go-tty/v2 v2.0.0-20261211141512-48f8dea7c125
+replace github.com/mattn/go-tty/v2 => github.com/edp1096/go-tty/v2 v2.0.0-20261212071630-9630a6c328ca

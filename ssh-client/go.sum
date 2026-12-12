@@ -1,5 +1,5 @@
-github.com/edp1096/go-tty/v2 v2.0.0-20261211141512-48f8dea7c125 h1:xPZWtav9M6jJmFg7Ms/HGKBpBOKAqhSKIyG4wQ7/1xk=
-github.com/edp1096/go-tty/v2 v2.0.0-20261211141512-48f8dea7c125/go.mod h1:azVwsnH46TUJRQPRp/IrUT+8nRkkvjvkESJJxAA4Y48=
+github.com/edp1096/go-tty/v2 v2.0.0-20261212071630-9630a6c328ca h1:sl0eaI3yhwz5jLxNQzz9n/Ogm+rxytQJVJFrG7EUweY=
+github.com/edp1096/go-tty/v2 v2.0.0-20261212071630-9630a6c328ca/go.mod h1:azVwsnH46TUJRQPRp/IrUT+8nRkkvjvkESJJxAA4Y48=
 github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=
 github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
 golang.org/x/crypto v0.57.0 h1:3ZVCjf8Ggz7zneR/EHRVx68Ctf+2pmIMP2UFhh9cC6M=
