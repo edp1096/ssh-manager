@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"runtime"
 	"time"
 
 	gotty "github.com/mattn/go-tty/v2"
@@ -94,6 +95,11 @@ func openSession() (err error) {
 
 	sess.Stdout = os.Stdout
 	sess.Stderr = os.Stderr
+	if runtime.GOOS == "windows" {
+		cursor := &cursorKeys{WriteCloser: pw}
+		sess.Stdout = &cursorOutput{dst: os.Stdout, keys: cursor}
+		pw = cursor
+	}
 
 	err = sess.Shell()
 	if err != nil {

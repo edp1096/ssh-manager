@@ -1,22 +1,15 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
+	"os"
+	"unicode/utf8"
 
 	gotty "github.com/mattn/go-tty/v2"
 	"golang.org/x/crypto/ssh"
 )
-
-// func clearBuffer(tty *gotty.TTY) {
-// 	// Clear tty buffer
-// 	for {
-// 		_, _, _ = tty.ReadRune()
-// 		if !tty.Buffered() {
-// 			break
-// 		}
-// 	}
-// }
 
 func setResizeControl(sess *ssh.Session, tty *gotty.TTY) func() {
 	sizes, stop := terminalResizeEvents(tty)
@@ -31,35 +24,38 @@ func setResizeControl(sess *ssh.Session, tty *gotty.TTY) func() {
 func setEventControl(pw io.Writer, tty *gotty.TTY, onEnd func()) {
 	go func() {
 		defer onEnd()
-		var b []byte
-		for {
-			r, _, err := tty.ReadRune()
-			if err != nil {
-				fmt.Println("tty.ReadRune:", err)
-				return
-			}
-
-			if r == rune(0) {
-				continue
-			}
-
-			b = append(b, []byte(string(r))...)
-
-			if !tty.Buffered() {
-				switch string(b) {
-				case string([]byte{27, 91, 72}): // Home
-					b = []byte("\x1b[1~")
-				case string([]byte{27, 91, 70}): // End
-					b = []byte("\x1b[4~")
-				}
-
-				if _, err := pw.Write(b); err != nil {
-					return
-				}
-
-				b = nil
-				continue
-			}
+		if err := forwardKeys(pw, tty); err != nil && !errors.Is(err, os.ErrClosed) && !errors.Is(err, io.EOF) {
+			fmt.Fprintln(os.Stderr, "terminal input:", err)
 		}
 	}()
+}
+
+type keyReader interface {
+	io.RuneReader
+	Buffered() bool
+}
+
+func forwardKeys(dst io.Writer, tty keyReader) error {
+	var key []byte
+	for {
+		r, size, err := tty.ReadRune()
+		if err != nil {
+			return err
+		}
+		// A Windows console event without text has size zero. Ctrl+Space
+		// produces a NUL rune with size one and must reach the PTY.
+		if size == 0 {
+			continue
+		}
+		key = utf8.AppendRune(key, r)
+		if tty.Buffered() {
+			continue
+		}
+		if n, err := dst.Write(key); err != nil {
+			return err
+		} else if n != len(key) {
+			return io.ErrShortWrite
+		}
+		key = key[:0]
+	}
 }
